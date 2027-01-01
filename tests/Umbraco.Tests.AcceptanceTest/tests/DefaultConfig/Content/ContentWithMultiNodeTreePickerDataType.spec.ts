@@ -344,9 +344,9 @@ test('can drill into a nested collection within the picker', async ({umbracoApi,
   await umbracoUi.content.clickChooseButton();
   // The caret drills into the node (its name would select it instead).
   await umbracoUi.content.clickModalCaretButtonForName(collectionContentName);
-  // The nested collection item has children, so clicking its card drills into its own collection
-  // view instead of selecting it.
-  await umbracoUi.content.clickCollectionCardInPickerModal(nestedCollectionContentName);
+  // The nested collection item can be picked, so clicking its card selects it. Its open button drills into
+  // its own collection view instead.
+  await umbracoUi.content.clickOpenButtonInCollectionCardInPickerModal(nestedCollectionContentName);
   await umbracoUi.content.clickCollectionCardInPickerModal(nestedCollectionItemName);
   await umbracoUi.content.clickChooseModalButton();
   await umbracoUi.content.clickSaveButtonAndWaitForContentToBeUpdated();

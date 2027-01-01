@@ -2488,6 +2488,10 @@ export class ContentUiHelper extends UiBaseLocators {
     await this.click(this.collectionCardInDocumentPickerModal.filter({hasText: name}));
   }
 
+  async clickOpenButtonInCollectionCardInPickerModal(name: string) {
+    await this.click(this.collectionCardInDocumentPickerModal.filter({hasText: name}).locator('[data-mark="card:open"]'));
+  }
+
   async enterFilterKeywordInLinkPickerCollection(keyword: string) {
     await this.enterText(this.collectionFilterInDocumentLinkPickerModal, keyword);
     await this.pressKey(this.collectionFilterInDocumentLinkPickerModal, 'Enter');
